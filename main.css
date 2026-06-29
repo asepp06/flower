@@ -1,0 +1,139 @@
+:root {
+  --dark-color: #001220;
+  --petal-color: #ff7aa0;
+  --stem-color: #1d6b3b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #3678b7 0%, #001220 55%);
+  overflow: hidden;
+  color: #fff;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.message-card {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 34rem);
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  backdrop-filter: blur(10px);
+  text-align: center;
+  z-index: 10;
+}
+
+.message-card__label {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  opacity: 0.8;
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.message-card h1 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  margin-bottom: 0.45rem;
+}
+
+.message-card__text {
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+.night {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, rgba(255,255,255,0.18), transparent 30%),
+              linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.55));
+  pointer-events: none;
+}
+
+.flowers {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 8vh;
+}
+
+.flower {
+  position: relative;
+  transform-origin: bottom center;
+  animation: sway 4s ease-in-out infinite;
+}
+
+.flower--1 {
+  animation-delay: 0s;
+}
+
+.flower__leafs {
+  position: relative;
+  width: 14rem;
+  height: 14rem;
+  animation: bloom 1.4s ease backwards;
+}
+
+.flower__leaf {
+  position: absolute;
+  width: 6rem;
+  height: 9rem;
+  background: radial-gradient(circle at top, #ff9db7, var(--petal-color));
+  border-radius: 60% 40% 56% 44% / 50% 45% 55% 50%;
+  box-shadow: inset 0 -1rem 2.2rem rgba(0,0,0,0.18);
+}
+
+.flower__leaf--1 { transform: translate(5rem, 0) rotate(14deg); }
+.flower__leaf--2 { transform: translate(1rem, -1.3rem) rotate(-16deg); }
+.flower__leaf--3 { transform: translate(-3rem, -0.5rem) rotate(28deg); }
+.flower__leaf--4 { transform: translate(-1rem, 2rem) rotate(-35deg); }
+
+.flower__white-circle {
+  position: absolute;
+  left: 45%;
+  top: 35%;
+  width: 4rem;
+  height: 4rem;
+  background: radial-gradient(circle, #fff, #ffe7ea);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.flower__line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 1.4rem;
+  height: 20rem;
+  transform: translateX(-50%);
+  background: linear-gradient(to top, #12411f, #3e7d44);
+  border-radius: 0.8rem;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
+}
+
+@keyframes bloom {
+  from { transform: scale(0.2); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
